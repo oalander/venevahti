@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "priceMin": 35000,
+  "priceMax": 70000,
+  "lengthMinFt": 35,
+  "lengthMaxFt": 40,
+  "yearMin": 1990,
+  "yearMax": null,
+  "countries": [
+    "Finland",
+    "Sweden",
+    "Denmark",
+    "Netherlands",
+    "Belgium"
+  ]
+}

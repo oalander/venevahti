@@ -1,0 +1,15 @@
+{
+  "repository": "oalander/venevahti",
+  "siteUrl": "https://oalander.github.io/venevahti/",
+  "collection": {
+    "priceMin": 15000,
+    "priceMax": 150000,
+    "lengthMinFt": 30,
+    "lengthMaxFt": 50,
+    "yearMin": null,
+    "yearMax": null
+  },
+  "retention": "forever",
+  "schedule": "17 * * * *",
+  "notificationMode": "new"
+}

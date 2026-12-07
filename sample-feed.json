@@ -1,0 +1,28 @@
+{
+  "boats": [
+    {
+      "type": "sailboat",
+      "model": "Example 37 — fictional schema fixture, not a real listing",
+      "country": "Sweden",
+      "location": "Example marina",
+      "url": "https://example.com/boat/1",
+      "physicalBoatId": "example-broker:boat-1",
+      "year": 2002,
+      "price": 55000,
+      "currency": "EUR",
+      "loa": 11.4,
+      "beam": 3.7,
+      "draft": 1.8,
+      "displacement": 6.1,
+      "cabins": "2",
+      "hp": "29",
+      "engine": "Example diesel",
+      "engineYear": 2019,
+      "hours": 800,
+      "mainYear": 2022,
+      "headYear": 2021,
+      "vatStatus": "Unknown",
+      "status": "Advertised in authorized feed"
+    }
+  ]
+}

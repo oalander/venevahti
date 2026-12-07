@@ -1,0 +1,138 @@
+[
+  {
+    "country": "Finland",
+    "url": "https://www.nettivene.com/",
+    "name": "nettivene.com",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Finland",
+    "url": "https://blueocean.fi/",
+    "name": "blueocean.fi",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Finland",
+    "url": "https://batagent.fi/",
+    "name": "batagent.fi",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Sweden",
+    "url": "https://www.blocket.se/",
+    "name": "blocket.se",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Sweden",
+    "url": "https://batagent.se/",
+    "name": "batagent.se",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Sweden",
+    "url": "https://www.knapemarin.se/",
+    "name": "knapemarin.se",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Denmark",
+    "url": "https://www.scanboat.com/",
+    "name": "scanboat.com",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Denmark",
+    "url": "https://www.yachtbroker.dk/",
+    "name": "yachtbroker.dk",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Netherlands",
+    "url": "https://www.devalk.nl/",
+    "name": "devalk.nl",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Netherlands",
+    "url": "https://www.hiswa.nl/",
+    "name": "hiswa.nl",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Netherlands",
+    "url": "https://www.yachtfocus.com/",
+    "name": "yachtfocus.com",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Netherlands",
+    "url": "https://www.botentekoop.nl/",
+    "name": "botentekoop.nl",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Belgium",
+    "url": "https://www.yachtlink.be/",
+    "name": "yachtlink.be",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "Belgium",
+    "url": "https://www.yachtfocus.com/",
+    "name": "yachtfocus.com",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "All five",
+    "url": "https://www.boat24.com/",
+    "name": "boat24.com",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "All five",
+    "url": "https://www.yachtworld.com/",
+    "name": "yachtworld.com",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  },
+  {
+    "country": "All five",
+    "url": "https://www.scanboat.com/",
+    "name": "scanboat.com",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
+  }
+]
