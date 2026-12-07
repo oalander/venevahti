@@ -38,7 +38,8 @@ window.YACHT_DATA = {
           "price": 59000,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Bavaria 37 Cruiser",
@@ -78,7 +79,8 @@ window.YACHT_DATA = {
           "price": 59500,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Bavaria 38 Holiday",
@@ -118,13 +120,14 @@ window.YACHT_DATA = {
           "price": 69000,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Beneteau Oceanis 36 CC Clipper",
       "country": "Sweden",
       "location": "Vejbystrand",
-      "status": "Public ad accessible",
+      "status": "Advertised on Blocket",
       "year": 1998,
       "boatAge": 28,
       "price": 50752.8,
@@ -158,13 +161,14 @@ window.YACHT_DATA = {
           "price": 50752.8,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "available"
     },
     {
       "model": "Comfortina 38",
       "country": "Sweden",
       "location": "Bergkvara",
-      "status": "Public ad accessible",
+      "status": "Advertised on Blocket",
       "year": 1986,
       "boatAge": 40,
       "price": 56095.2,
@@ -191,20 +195,21 @@ window.YACHT_DATA = {
       "vatStatus": "Unknown",
       "photo": null,
       "firstSeen": null,
-      "lastSeen": null,
+      "lastSeen": "2026-12-07",
       "priceHistory": [
         {
           "date": "2026-12-07",
           "price": 56095.2,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "available"
     },
     {
       "model": "Bavaria 36 (2 cabins)",
       "country": "Sweden",
       "location": "Fiskebäck",
-      "status": "Public ad accessible",
+      "status": "Advertised on Blocket",
       "year": 2003,
       "boatAge": 23,
       "price": 66334.8,
@@ -231,14 +236,15 @@ window.YACHT_DATA = {
       "vatStatus": "Unknown",
       "photo": null,
       "firstSeen": null,
-      "lastSeen": null,
+      "lastSeen": "2026-12-07",
       "priceHistory": [
         {
           "date": "2026-12-07",
           "price": 66334.8,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "available"
     },
     {
       "model": "Feeling 1090",
@@ -278,7 +284,8 @@ window.YACHT_DATA = {
           "price": 35000,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Bavaria 36 Cruiser",
@@ -318,7 +325,8 @@ window.YACHT_DATA = {
           "price": 63000,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "S&S Condor 37",
@@ -358,7 +366,8 @@ window.YACHT_DATA = {
           "price": 65000,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Furia 37",
@@ -398,7 +407,8 @@ window.YACHT_DATA = {
           "price": 65000,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Contest 38 S Ketch",
@@ -438,7 +448,8 @@ window.YACHT_DATA = {
           "price": 36950,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Luffe 37",
@@ -478,7 +489,8 @@ window.YACHT_DATA = {
           "price": 43670,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Bavaria 37-3",
@@ -518,7 +530,8 @@ window.YACHT_DATA = {
           "price": 53080,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Finngulf 36 MH",
@@ -558,7 +571,8 @@ window.YACHT_DATA = {
           "price": 49500,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Folkboat 37 Svea",
@@ -598,7 +612,8 @@ window.YACHT_DATA = {
           "price": 62500,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Bavaria 38-3",
@@ -638,7 +653,8 @@ window.YACHT_DATA = {
           "price": 69500,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Beneteau Oceanis 373",
@@ -678,7 +694,8 @@ window.YACHT_DATA = {
           "price": 68180,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "unverified"
     },
     {
       "model": "Bavaria 35 Match",
@@ -718,7 +735,8 @@ window.YACHT_DATA = {
           "price": 54500,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "history"
     },
     {
       "model": "Jeanneau Sun Odyssey 37",
@@ -758,7 +776,8 @@ window.YACHT_DATA = {
           "price": 66900,
           "kind": "Imported snapshot"
         }
-      ]
+      ],
+      "availability": "history"
     }
   ],
   "models": [
@@ -1564,7 +1583,7 @@ window.YACHT_DATA = {
   "reviewDate": "2026-12-07",
   "rate": 0.08904,
   "refresh": {
-    "lastRun": "2026-12-07T16:37:19Z",
+    "lastRun": "2026-12-07T16:56:04Z",
     "sources": [
       {
         "url": "https://www.nettivene.com/",
