@@ -31,7 +31,7 @@ def fetch(url):
     if len(raw)>8_000_000: raise ValueError('Feed exceeds 8 MB limit')
     data=json.loads(raw); rows=data.get('boats') if isinstance(data,dict) else data
     if not isinstance(rows,list): raise ValueError('Expected array or {"boats": [...]}')
-    return rows
+    return data if isinstance(data,dict) else rows
 
 def clean(row,source):
     if not isinstance(row,dict): raise ValueError('Row must be an object')
@@ -46,7 +46,7 @@ def clean(row,source):
     for k in ('year','engineYear','mainYear','headYear'):
         if k in b and (int(b[k])!=b[k] or not 1800<=b[k]<=dt.date.today().year+1): b.pop(k)
         elif k in b: b[k]=int(b[k])
-    if not b.get('model') or not canon(b.get('url')) or b.get('country') not in COUNTRIES: raise ValueError('Sailboat requires model, valid HTTPS listing URL and allowed country')
+    if not b.get('model') or not canon(b.get('url')) or not urlsplit(b['url']).path.strip('/') or b.get('country') not in COUNTRIES: raise ValueError('Sailboat requires model, valid HTTPS listing URL and allowed country')
     if source['country']!='All five' and b['country']!=source['country']: return None
     if 'price' in b and row.get('currency')!='EUR': raise ValueError('price must explicitly be EUR; original SEK optional')
     if 'loa' in b and not 2<=b['loa']<=100: raise ValueError('loa must be metres')
@@ -65,28 +65,87 @@ def in_collection(b, limits):
             return False
     return True
 
-def merge(data,rows,source,now):
-    new=[]; changed=0
+def listing_state(status):
+    if re.search(r'under offer|reserved|pending',status or '',re.I): return 'reserved'
+    if re.search(r'\b(sold|withdrawn|removed|expired|inactive|unavailable|not available|not for sale)\b',status or '',re.I): return 'removed'
+    if re.search(r'unverified|unknown|unconfirmed|not reverified',status or '',re.I): return 'unverified'
+    return 'available'
+
+def source_key(source):
+    return (canon(source.get('url')) or str(source.get('url') or source.get('feedUrl') or ''))+'|'+source.get('country','')
+
+def migrate(data):
+    checked={'https://www.blocket.se/mobility/item/21914423','https://www.blocket.se/mobility/item/27537369','https://www.blocket.se/mobility/item/27457606'}
+    for b in data['ads']:
+        if b.get('availability') in {'available','history','unverified'}:continue
+        state=listing_state(b.get('status'))
+        if state in {'removed','reserved'}:
+            b['availability']='history'
+            if state=='removed' and b.get('lastSeen'):b['soldDate']=b['lastSeen']
+        elif canon(b.get('url')) in checked:
+            b['availability']='available';b['lastSeen']=max(b.get('lastSeen') or '', '2026-12-07');b['status']='Advertised on Blocket'
+        elif b.get('lastSeen') and b.get('id','').startswith('feed-') and canon(b.get('url')) and state=='available':
+            b['availability']='available'
+        else:b['availability']='unverified'
+
+def update_availability(b,now):
+    observations=list(b.get('observations',{}).values())
+    active=[x for x in observations if x.get('state')=='available']
+    if active:
+        recent=max(active,key=lambda x:x.get('lastSeen') or '')
+        if b.get('url') and b['url']!=recent['url']:
+            b['alternateUrls']=list(dict.fromkeys([*b.get('alternateUrls',[]),b['url']]))
+        b['url']=recent['url'];b['availability']='available';b['status']='Advertised in source'
+        b['lastSeen']=max(x['lastSeen'] for x in active);b.pop('soldDate',None);b.pop('removedAt',None)
+    elif observations:
+        states={x.get('state') for x in observations}
+        if 'unverified' in states:
+            b['availability']='unverified';b['status']='Availability unverified';return
+        b['availability']='history'
+        if 'reserved' in states:
+            b['status']='Under offer / reserved';b.pop('soldDate',None);b.pop('removedAt',None)
+        else:
+            b['status']='Sold (reported)' if any(re.search(r'\bsold\b',x.get('status',''),re.I) for x in observations) else 'Listing removed / no longer found'
+            if b.get('lastSeen'):b['soldDate']=b['lastSeen']
+            b.setdefault('removedAt',now)
+
+def merge(data,rows,source,now,complete=False):
+    new=[];changed=0;seen=set();key=source_key(source)
     for incoming in rows:
         b=clean(incoming,source)
-        if b is None: continue
-        url=canon(b['url']); physical=b.get('physicalBoatId')
+        if b is None:continue
+        url=canon(b['url']);physical=b.get('physicalBoatId');seen.add(url);state=listing_state(b['status'])
         old=next((x for x in data['ads'] if canon(x.get('url'))==url or url in [canon(u) for u in x.get('alternateUrls',[])] or (physical and x.get('physicalBoatId')==physical)),None)
         if old is None:
-            if not in_collection(b,data.get('config',{}).get('collection',{})): continue
-            b['id']='feed-'+hashlib.sha256(url.encode()).hexdigest()[:20]; b['firstSeen']=now; b['lastSeen']=now;b['priceHistory']=[]
-            if b.get('price') is not None: b['priceHistory'].append({'date':now,'price':b['price'],'kind':'Observed in feed'})
-            data['ads'].append(b); new.append(b); changed+=1
+            if not in_collection(b,data.get('config',{}).get('collection',{})):continue
+            b['id']='feed-'+hashlib.sha256(url.encode()).hexdigest()[:20];b['firstSeen']=now;b['priceHistory']=[]
+            if b.get('price') is not None:b['priceHistory'].append({'date':now,'price':b['price'],'kind':'Observed in feed'})
+            data['ads'].append(b);old=b;new.append(b);changed+=1
         else:
-            old_price=old.get('price'); old_url=old.get('url')
-            if old_url and canon(old_url)!=url: old['alternateUrls']=list(dict.fromkeys([*old.get('alternateUrls',[]),old_url]))
-            # Keep stable ID, original first-seen date and known equipment if not supplied.
-            old.update(b);old['lastSeen']=now
-            if 'price' in b and b['price']!=old_price: old.setdefault('priceHistory',[]).append({'date':now,'price':b['price'],'kind':'Observed in feed'}); changed+=1
+            old_price=old.get('price');old_url=old.get('url')
+            if old_url and canon(old_url)!=url:
+                old['alternateUrls']=list(dict.fromkeys([*old.get('alternateUrls',[]),old_url]))
+                if old.get('availability')=='available' and old.get('lastSeen') and not old.get('observations'):
+                    old.setdefault('observations',{})['manual|'+canon(old_url)]={'url':old_url,'state':'available','lastSeen':old['lastSeen'],'status':'Manual observation','sourceKey':'manual'}
+            old.update(b)
+            if 'price' in b and b['price']!=old_price:old.setdefault('priceHistory',[]).append({'date':now,'price':b['price'],'kind':'Observed in feed'});changed+=1
+        obs=old.setdefault('observations',{})
+        for k in list(obs):
+            if obs[k].get('sourceKey')=='manual' and canon(obs[k]['url'])==url:del obs[k]
+        ident=key+'|'+url;prev=obs.get(ident,{})
+        obs[ident]={'url':b['url'],'sourceKey':key,'state':state,'status':b['status'],'lastSeen':now if state=='available' else prev.get('lastSeen') or old.get('lastSeen')}
+        update_availability(old,now)
+    if complete:
+        for old in data['ads']:
+            touched=False
+            for obs in old.get('observations',{}).values():
+                if obs.get('sourceKey')==key and obs.get('state')=='available' and canon(obs.get('url')) not in seen:
+                    obs['state']='removed';obs['status']='Missing from complete source snapshot';touched=True
+            if touched:update_availability(old,now)
     return new,changed
 
 def matches(b,a):
-    if re.search(r'sold|under offer|withdrawn|removed',b.get('status',''),re.I): return False
+    if b.get('availability')!='available' or not canon(b.get('url')): return False
     if b.get('country') not in a.get('countries',[]): return False
     for v,l,h in [(b.get('price'),'priceMin','priceMax'),(b['loa']/.3048 if b.get('loa') is not None else None,'lengthMinFt','lengthMaxFt'),(b.get('year'),'yearMin','yearMax')]:
         if (a.get(l) is not None or a.get(h) is not None) and v is None:return False
@@ -106,7 +165,7 @@ def send_email(boats):
 
 def run(root,fetcher=fetch,mailer=send_email,now=None):
     now=now or dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
-    data=read_data(root);sources=json.loads((root/'sources.json').read_text()); alerts=json.loads((root/'alerts.json').read_text()); data['sources']=sources; data['alerts']=alerts
+    data=read_data(root);migrate(data);sources=json.loads((root/'sources.json').read_text()); alerts=json.loads((root/'alerts.json').read_text()); data['sources']=sources; data['alerts']=alerts
     config_path=root/'config.json'
     if config_path.exists(): data['config']=json.loads(config_path.read_text())
     results=[];new=[];changes=0;ok=0;enabled=0
@@ -115,12 +174,15 @@ def run(root,fetcher=fetch,mailer=send_email,now=None):
         if s.get('mode')!='json' or s.get('authorized') is not True: result['message']='Manual search only';results.append(result);continue
         enabled+=1
         try:
-            rows=fetcher(s.get('feedUrl')); # Validate all rows before making changes.
+            payload=fetcher(s.get('feedUrl'))
+            rows=payload.get('boats') if isinstance(payload,dict) else payload
+            if not isinstance(rows,list):raise ValueError('Invalid rows')
+            complete=s.get('completeSnapshot') is True and isinstance(payload,dict) and payload.get('complete') is True
             for row in rows:clean(row,s)
-            n,c=merge(data,rows,s,now);new.extend(n);changes+=c;ok+=1;result['message']=f'Success: {len(rows)} feed rows, {len(n)} new boats, {c} new or price changes'
+            n,c=merge(data,rows,s,now,complete=complete);new.extend(n);changes+=c;ok+=1;result['message']=f'Success: {len(rows)} feed rows, {len(n)} new boats, {c} new or price changes'
         except Exception as e: result['message']=f'Feed failed: {type(e).__name__}; existing records retained';print(result['message'],file=sys.stderr)
         results.append(result)
-    # Absence from a feed does not prove that a yacht is sold. Never mark absent boats sold automatically.
+    # Only complete validated snapshots can infer removal; this is not proof of sale.
     if ok:data['reviewDate']=now[:10]
     msg=f'{ok}/{enabled} automatic feeds succeeded; {len(new)} new boats, {changes-len(new)} price changes' if enabled else 'No automatic feeds configured; marketplace links remain manual.'
     data['refresh']={'lastRun':now,'sources':results,'message':msg}
