@@ -1583,7 +1583,7 @@ window.YACHT_DATA = {
   "reviewDate": "2026-12-07",
   "rate": 0.08904,
   "refresh": {
-    "lastRun": "2026-12-07T16:56:04Z",
+    "lastRun": "2026-12-08T05:42:55Z",
     "sources": [
       {
         "url": "https://www.nettivene.com/",
