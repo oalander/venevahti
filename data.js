@@ -737,15 +737,16 @@ window.YACHT_DATA = {
     {
       "country": "Finland",
       "url": "https://www.nettivene.com/",
-      "name": "nettivene.com",
+      "name": "Nettivene",
       "mode": "manual",
       "feedUrl": "",
-      "authorized": false
+      "authorized": false,
+      "searchUrl": "https://www.nettivene.com/purjevene/myydaan"
     },
     {
       "country": "Finland",
       "url": "https://blueocean.fi/",
-      "name": "blueocean.fi",
+      "name": "Blue Ocean",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -753,7 +754,7 @@ window.YACHT_DATA = {
     {
       "country": "Finland",
       "url": "https://batagent.fi/",
-      "name": "batagent.fi",
+      "name": "Båtagent Finland",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -761,15 +762,16 @@ window.YACHT_DATA = {
     {
       "country": "Sweden",
       "url": "https://www.blocket.se/",
-      "name": "blocket.se",
+      "name": "Blocket",
       "mode": "manual",
       "feedUrl": "",
-      "authorized": false
+      "authorized": false,
+      "searchUrl": "https://www.blocket.se/mobility/search/boat?class=2188"
     },
     {
       "country": "Sweden",
       "url": "https://batagent.se/",
-      "name": "batagent.se",
+      "name": "Båtagent Sweden",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -777,7 +779,7 @@ window.YACHT_DATA = {
     {
       "country": "Sweden",
       "url": "https://www.knapemarin.se/",
-      "name": "knapemarin.se",
+      "name": "Knape Marin",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -785,15 +787,16 @@ window.YACHT_DATA = {
     {
       "country": "Denmark",
       "url": "https://www.scanboat.com/",
-      "name": "scanboat.com",
+      "name": "Scanboat",
       "mode": "manual",
       "feedUrl": "",
-      "authorized": false
+      "authorized": false,
+      "searchUrl": "https://www.scanboat.com/sailing-boats"
     },
     {
       "country": "Denmark",
       "url": "https://www.yachtbroker.dk/",
-      "name": "yachtbroker.dk",
+      "name": "YachtBroker",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -801,7 +804,7 @@ window.YACHT_DATA = {
     {
       "country": "Netherlands",
       "url": "https://www.devalk.nl/",
-      "name": "devalk.nl",
+      "name": "De Valk",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -809,7 +812,7 @@ window.YACHT_DATA = {
     {
       "country": "Netherlands",
       "url": "https://www.hiswa.nl/",
-      "name": "hiswa.nl",
+      "name": "HISWA",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -817,7 +820,7 @@ window.YACHT_DATA = {
     {
       "country": "Netherlands",
       "url": "https://www.yachtfocus.com/",
-      "name": "yachtfocus.com",
+      "name": "YachtFocus",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -825,7 +828,7 @@ window.YACHT_DATA = {
     {
       "country": "Netherlands",
       "url": "https://www.botentekoop.nl/",
-      "name": "botentekoop.nl",
+      "name": "Botentekoop",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -833,7 +836,7 @@ window.YACHT_DATA = {
     {
       "country": "Belgium",
       "url": "https://www.yachtlink.be/",
-      "name": "yachtlink.be",
+      "name": "Yachtlink",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -841,7 +844,7 @@ window.YACHT_DATA = {
     {
       "country": "Belgium",
       "url": "https://www.yachtfocus.com/",
-      "name": "yachtfocus.com",
+      "name": "YachtFocus",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -849,15 +852,16 @@ window.YACHT_DATA = {
     {
       "country": "All five",
       "url": "https://www.boat24.com/",
-      "name": "boat24.com",
+      "name": "Boat24",
       "mode": "manual",
       "feedUrl": "",
-      "authorized": false
+      "authorized": false,
+      "searchUrl": "https://www.boat24.com/en/search/sailboat/"
     },
     {
       "country": "All five",
       "url": "https://www.yachtworld.com/",
-      "name": "yachtworld.com",
+      "name": "YachtWorld",
       "mode": "manual",
       "feedUrl": "",
       "authorized": false
@@ -865,10 +869,11 @@ window.YACHT_DATA = {
     {
       "country": "All five",
       "url": "https://www.scanboat.com/",
-      "name": "scanboat.com",
+      "name": "Scanboat",
       "mode": "manual",
       "feedUrl": "",
-      "authorized": false
+      "authorized": false,
+      "searchUrl": "https://www.scanboat.com/sailing-boats"
     },
     {
       "name": "Schepenkring",
@@ -876,7 +881,8 @@ window.YACHT_DATA = {
       "url": "https://www.schepenkring.nl/",
       "mode": "manual",
       "feedUrl": "",
-      "authorized": false
+      "authorized": false,
+      "searchUrl": "https://www.schepenkring.nl/aanbod-boten/"
     }
   ],
   "reviewDate": "2026-12-09",
@@ -900,7 +906,7 @@ window.YACHT_DATA = {
     "retention": "forever",
     "schedule": null,
     "notificationMode": "disabled",
-    "updateMode": "manual-snapshot"
+    "updateMode": "curated-dashboard"
   },
   "alerts": {
     "enabled": false,

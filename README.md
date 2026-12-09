@@ -1,21 +1,13 @@
-# Venevahti — central snapshot mode
+# Venevahti — curated yacht search dashboard
 
 Website: https://oalander.github.io/venevahti/
 
-The central database is `data.js` (window.YACHT_DATA), including individual advertisements, potential models, sources, and historical price observations. All devices load this same snapshot from GitHub Pages. No automatic collection, paid APIs, or email delivery. The Pages workflow validates and deploys on a push or manual dispatch; the old feed script is retained for reference but is no longer invoked.
+Four sections: Search (native marketplace links), Added boats (shared curated list with comparison and removal), Potential models (indicative estimates), Sources & settings (shared marketplace management). Default discovery criteria are €35–70k, 35–40 ft, 1990 onward, five countries. Nettivene search URL parameters are supplied as a convenience; confirm destination filters. Other sources open their known sailing search or home page and require manual filters. No marketplace scraping or scheduled collection.
 
-## Manual updates
+## Shared changes
 
-Use Search with ChatGPT or Check known listings to generate a request from current filters. Copy it into ChatGPT and ask the connected GitHub integration to update the central snapshot. The site does not send an API request. Update data.js directly, retaining IDs, all previous observations, price history, and separate physical boats. Keep source links and observation dates; do not mark a cached page freshly available. Never infer sale solely from a search omission or connection failure. If explicitly removed, move to History and use the last observed active date as an estimated sold date, not proof of sale. Unknown dates remain unknown.
+Add boat, Remove boat, Add marketplace and Remove marketplace open a prefilled public GitHub issue. Sign in as oalander and submit the issue. The workflow accepts only owner-created requests with the exact recognized title and JSON command, validates inputs, tests the handler, commits data.js and sources.json, and deploys Pages. The issue is public; do not enter private details or credentials. Refresh the site after a successful run. If a change fails, check Actions. No browser token or paid backend. You may instead ask ChatGPT to update the repository directly. The old refresh scripts are not invoked.
 
-The initial snapshot retains previously collected records, not a newly verified full inventory. The publication date is not a verification date. Default filters: €35,000–70,000, 35–40 ft, 1990 onward, Finland, Sweden, Denmark, Netherlands, Belgium. Target search scope: €15,000–150,000, 30–50 ft, all years.
+Added boats are not guaranteed currently available. All retained boats have direct listing URLs; verify at source. Removed boats are no longer in the active shared list but remain in prior Git commits. Price observations remain in each retained boat. Generic models and existing source entries are preserved. Personal favourites, notes, photos, hidden flags and comparison remain browser-local. The repository and site are public; demo login is not access protection. Publish only permitted facts and links.
 
-## Data and privacy
-
-GitHub Pages and the repository are public. The demo login is not real access control. Publish only data permitted for public reuse; do not copy marketplace inventory, descriptions, photos, or private seller information without permission. Legacy browser listing imports can be exported privately and are not merged into the central database. Personal favourites, notes, hidden boats, comparison, and source drafts remain browser-local. To add shared sources, update both sources.json and the sources array in data.js. No secret credentials are needed. Do not commit credentials or personal notes.
-
-Deployment: Settings → Pages → GitHub Actions. The workflow "Publish Venevahti central snapshot" runs on push and manual dispatch, not hourly.
-
-## 9 December 2026: inventory reset
-
-Removed the previous 19 advertisement records from the current database; generic potential models retained. Seeded two distinct yachts from the recently indexed Schepenkring for-sale inventory. The indexed observations are approximate 3 December and live direct page checks were unavailable. Do not treat this as comprehensive or live availability. The previous database remains in Git commit history. No scheduled collection.
+Search with ChatGPT and Research with ChatGPT create a copyable prompt; the user pastes it into ChatGPT, not an API call. Live availability must be checked before being claimed. Owner-approved issue workflow runs only on push, manual dispatch or an authorized change request; no timer.
