@@ -1,0 +1,28 @@
+// Check references and tab rendering in a minimal DOM without a browser.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('app.js','utf8');
+const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+assert.equal(ids.has('filters'),false);
+for(const id of ['search-tab','ads-tab','models-tab','sources-tab','add-boat-form','assistant-panel','market-grid'])assert(ids.has(id),id);
+const els=new Map();
+const make=id=>({id,value:'',hidden:false,textContent:'',innerHTML:'',setAttribute(){},classList:{toggle(){}},scrollIntoView(){},focus(){},select(){}});
+for(const id of ids)els.set(id,make(id));
+for(const id of ['source-form','source-url','source-search-url','source-country','source-name'])els.set(id,make(id));
+const ctx={window:{},document:{getElementById:id=>{assert(els.has(id),'Unknown element '+id);return els.get(id)},addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},sessionStorage:{getItem(){return '1'},setItem(){},removeItem(){}},URL,Intl,Date,console,alert:msg=>{throw Error(msg)}};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync('data.js','utf8'),ctx);
+vm.runInContext(js,ctx);
+assert(els.get('market-grid').innerHTML.includes('Nettivene'));
+els.get('models-tab').onclick();
+assert.equal(els.get('count').textContent,ctx.window.YACHT_DATA.models.length+' potential models');
+els.get('ads-tab').onclick();
+assert.equal(els.get('count').textContent,ctx.window.YACHT_DATA.ads.length+' added boats');
+els.get('boat-url').value='https://example.com/boats/123';
+els.get('boat-model').value='Test yacht';
+els.get('add-boat-form').onsubmit({preventDefault(){}});
+assert(els.get('assistant-request').value.includes('https://example.com/boats/123'));
+assert.equal(els.get('assistant-panel').hidden,false);
+els.get('sources-tab').onclick();
+assert(!els.get('sources').innerHTML.includes('Personal preferences'));
+assert(els.get('sources').innerHTML.includes('Edit search link'));
+console.log('Dashboard tab and research smoke test passed.');

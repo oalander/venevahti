@@ -34,6 +34,7 @@ jobs:
         run: |
           node --check app.js
           node --check data.js
+          node scripts/test_dashboard_ui.cjs
           python - <<'PY'
           import json, pathlib
           from urllib.parse import urlsplit
