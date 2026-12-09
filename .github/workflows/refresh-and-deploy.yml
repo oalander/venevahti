@@ -14,7 +14,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.event_name != 'issues' || (github.actor == 'oalander' && github.event.issue.user.login == 'oalander' && startsWith(github.event.issue.title, 'Venevahti: '))
+    if: >-
+      github.event_name != 'issues' || (github.actor == 'oalander' && github.event.issue.user.login == 'oalander' && startsWith(github.event.issue.title, 'Venevahti: '))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

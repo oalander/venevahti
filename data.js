@@ -1,76 +1,5 @@
 window.YACHT_DATA = {
-  "ads": [
-    {
-      "id": "schepenkring-1000195",
-      "model": "Bavaria 35 Holiday",
-      "year": 1995,
-      "price": 54900,
-      "loa": 10.95,
-      "beam": 3.69,
-      "draft": 1.85,
-      "location": "Lelystad",
-      "cabins": "3",
-      "engine": "Volvo Penta MD2030B",
-      "hp": 29,
-      "engineYear": 1995,
-      "hours": 1500,
-      "url": "https://www.schepenkring.nl/aanbod-boten/1000195/bavaria-35-holiday/",
-      "rigging": "Sail years unspecified; engine hours approximate, hour meter reported defective.",
-      "country": "Netherlands",
-      "availability": "available",
-      "status": "Advertised in recent broker index (live check unavailable)",
-      "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-03",
-      "source": "https://www.schepenkring.nl/aanbod-boten/?page-view=8",
-      "sourceName": "Schepenkring",
-      "observationMethod": "Indexed broker inventory, not live page",
-      "notes": "Broker's for-sale index was crawled about six days before the 9 December review. Direct advertisement is indexed but could not be opened for live verification. Confirm status with broker.",
-      "vatStatus": "Paid (reported)",
-      "priceHistory": [
-        {
-          "date": "2026-12-03",
-          "price": 54900,
-          "kind": "Broker index observation (approximate date)"
-        }
-      ]
-    },
-    {
-      "id": "schepenkring-5000158",
-      "model": "Dehler 36 CWS",
-      "year": 1992,
-      "price": 49000,
-      "loa": 11.2,
-      "beam": 3.5,
-      "draft": 1.5,
-      "displacement": 5.6,
-      "location": "Kortgene (broker)",
-      "cabins": "2",
-      "engine": "Yanmar 3GM30F",
-      "hp": 27,
-      "engineYear": 1992,
-      "hours": 1141,
-      "headYear": 2024,
-      "rigging": "Standing rigging checked in 2024; mainsail year unknown.",
-      "url": "https://www.schepenkring.nl/aanbod-boten/5000158/dehler-36-cws-2/",
-      "country": "Netherlands",
-      "availability": "available",
-      "status": "Advertised in recent broker index (live check unavailable)",
-      "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-03",
-      "source": "https://www.schepenkring.nl/aanbod-boten/?page-view=8",
-      "sourceName": "Schepenkring",
-      "observationMethod": "Indexed broker inventory, not live page",
-      "notes": "Broker's for-sale index was crawled about six days before the 9 December review. Direct advertisement is indexed but could not be opened for live verification. Confirm status with broker.",
-      "vatStatus": "Paid (reported)",
-      "priceHistory": [
-        {
-          "date": "2026-12-03",
-          "price": 49000,
-          "kind": "Broker index observation (approximate date)"
-        }
-      ]
-    }
-  ],
+  "ads": [],
   "models": [
     {
       "model": "Bavaria 36",
@@ -888,7 +817,7 @@ window.YACHT_DATA = {
   "reviewDate": "2026-12-09",
   "rate": 0.08904,
   "refresh": {
-    "message": "First manual search after reset. Two recent broker-index listings; live direct checks unavailable. No comprehensive coverage.",
+    "message": "Collection cleared by owner. Ready for manually added boats.",
     "lastRun": null,
     "sources": []
   },
