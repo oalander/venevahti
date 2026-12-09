@@ -134,5 +134,13 @@
     "mode": "manual",
     "feedUrl": "",
     "authorized": false
+  },
+  {
+    "name": "Schepenkring",
+    "country": "Netherlands",
+    "url": "https://www.schepenkring.nl/",
+    "mode": "manual",
+    "feedUrl": "",
+    "authorized": false
   }
 ]
