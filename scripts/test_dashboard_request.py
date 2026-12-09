@@ -15,6 +15,17 @@ class TestDashboard(unittest.TestCase):
         s={'action':'add-source','name':'Broker','country':'Sweden','url':'https://example.com/','searchUrl':'https://example.com/sail'}
         self.assertTrue(self.act(s));self.assertFalse(self.act(s))
         self.assertTrue(self.act(dict(s,action='remove-source')));self.assertEqual(self.sources,[])
+    def test_saved_search(self):
+        s={'action':'add-source','name':'Broker','country':'Finland','url':'https://example.com/'}
+        self.assertTrue(self.act(s))
+        edit={'action':'edit-source-search','url':s['url'],'country':'Finland','searchUrl':'https://example.com/results?haku=P123&price=50000'}
+        self.assertTrue(self.act(edit))
+        self.assertEqual(self.sources[0]['searchUrl'],edit['searchUrl'])
+        self.assertEqual(self.sources[0]['searchMode'],'saved')
+        self.assertFalse(self.act(edit))
+        with self.assertRaises(ValueError):self.act(dict(edit,searchUrl='https://example.com/?access_token=secret'))
+        self.assertTrue(self.act(dict(edit,searchUrl='')))
+        self.assertEqual(self.sources[0]['searchMode'],'manual')
     def test_reject(self):
         with self.assertRaises(ValueError):self.act({'action':'add-source','name':'bad','country':'Finland','url':'javascript:alert(1)'})
         with self.assertRaises(ValueError):self.act({'action':'add-boat','permission':False})

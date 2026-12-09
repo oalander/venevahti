@@ -670,7 +670,8 @@ window.YACHT_DATA = {
       "mode": "manual",
       "feedUrl": "",
       "authorized": false,
-      "searchUrl": "https://www.nettivene.com/purjevene/myydaan"
+      "searchUrl": "https://www.nettivene.com/purjevene/hakutulokset",
+      "searchMode": "manual"
     },
     {
       "country": "Finland",

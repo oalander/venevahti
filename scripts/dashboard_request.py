@@ -37,12 +37,25 @@ def apply(data,sources,cmd,today):
         p=number(cmd.get('price'),1,100000000);y=number(cmd.get('year'),1800,2100,True);ft=number(cmd.get('lengthFt'),1,300)
         b={'id':'saved-'+hashlib.sha256(canon(u).encode()).hexdigest()[:20],'model':model,'country':country,'url':u,'price':p,'year':y,'loa':round(ft*.3048,4) if ft is not None else None,'availability':'unverified','status':'Added by owner; availability not checked','firstSeen':today,'lastSeen':None,'vatStatus':'Unknown','priceHistory':[{'date':today,'price':p,'kind':'Owner entered'}] if p is not None else []}
         data['ads'].append(b);return True
-    if act in {'add-source','remove-source'}:
+    if act in {'add-source','remove-source','edit-source-search'}:
         u=url(cmd.get('url'));country=cmd.get('country')
         if country not in COUNTRIES|{'All five'}:raise ValueError('Invalid country')
         same=lambda s:canon(s['url'])==canon(u) and s['country']==country
         if act=='remove-source':
             before=len(sources);sources[:]=[s for s in sources if not same(s)];return len(sources)!=before
+        if act=='edit-source-search':
+            source=next((s for s in sources if same(s)),None)
+            if source is None:raise ValueError('Unknown source')
+            search=cmd.get('searchUrl') or ''
+            if search:
+                url(search)
+                q=urlsplit(search)
+                if any(k.lower() in {'token','session','sessionid','access_token','auth','password','key','api_key'} for k,_ in parse_qsl(q.query,keep_blank_values=True)):raise ValueError('Use a public search URL without credentials')
+            mode='saved' if search else 'manual'
+            changed=source.get('searchUrl','')!=search or source.get('searchMode')!=mode
+            source['searchUrl']=search
+            source['searchMode']=mode
+            return changed
         if any(same(s) for s in sources):return False
         name=label(cmd.get('name'),100);search=cmd.get('searchUrl') or ''
         if search:url(search)
