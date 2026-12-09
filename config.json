@@ -10,6 +10,7 @@
     "yearMax": null
   },
   "retention": "forever",
-  "schedule": "17 * * * *",
-  "notificationMode": "new"
+  "schedule": null,
+  "notificationMode": "disabled",
+  "updateMode": "manual-snapshot"
 }

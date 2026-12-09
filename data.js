@@ -1583,95 +1583,9 @@ window.YACHT_DATA = {
   "reviewDate": "2026-12-07",
   "rate": 0.08904,
   "refresh": {
-    "lastRun": "2026-12-09T04:09:32Z",
-    "sources": [
-      {
-        "url": "https://www.nettivene.com/",
-        "country": "Finland",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://blueocean.fi/",
-        "country": "Finland",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://batagent.fi/",
-        "country": "Finland",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.blocket.se/",
-        "country": "Sweden",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://batagent.se/",
-        "country": "Sweden",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.knapemarin.se/",
-        "country": "Sweden",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.scanboat.com/",
-        "country": "Denmark",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.yachtbroker.dk/",
-        "country": "Denmark",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.devalk.nl/",
-        "country": "Netherlands",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.hiswa.nl/",
-        "country": "Netherlands",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.yachtfocus.com/",
-        "country": "Netherlands",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.botentekoop.nl/",
-        "country": "Netherlands",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.yachtlink.be/",
-        "country": "Belgium",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.yachtfocus.com/",
-        "country": "Belgium",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.boat24.com/",
-        "country": "All five",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.yachtworld.com/",
-        "country": "All five",
-        "message": "Manual search only"
-      },
-      {
-        "url": "https://www.scanboat.com/",
-        "country": "All five",
-        "message": "Manual search only"
-      }
-    ],
-    "message": "No automatic feeds configured; marketplace links remain manual."
+    "message": "Central snapshot · manual updates only. Listing dates are retained; no live checks performed.",
+    "lastRun": null,
+    "sources": []
   },
   "config": {
     "repository": "oalander/venevahti",
@@ -1685,8 +1599,9 @@ window.YACHT_DATA = {
       "yearMax": null
     },
     "retention": "forever",
-    "schedule": "17 * * * *",
-    "notificationMode": "new"
+    "schedule": null,
+    "notificationMode": "disabled",
+    "updateMode": "manual-snapshot"
   },
   "alerts": {
     "enabled": false,
@@ -1704,5 +1619,7 @@ window.YACHT_DATA = {
       "Belgium"
     ]
   },
-  "pendingAlertIds": []
+  "pendingAlertIds": [],
+  "snapshotMode": "central",
+  "snapshotPublished": "2026-12-09"
 };

@@ -1,49 +1,42 @@
-name: Hourly yacht refresh and Pages deployment
+name: Publish Venevahti central snapshot
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
   group: venevahti-pages
   cancel-in-progress: false
 jobs:
-  refresh:
+  publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Refresh configured feeds and email alerts
-        run: python scripts/refresh.py
-        env:
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          ALERT_TO: ${{ secrets.ALERT_TO }}
-          ALERT_FROM: ${{ secrets.ALERT_FROM }}
-      - name: Save updated public data and price history
+      - name: Validate frontend and snapshot
         run: |
-          git config user.name 'venevahti[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data.js
-          if ! git diff --cached --quiet; then
-            git commit -m 'Update yacht database [skip ci]'
-            git push
-          fi
+          node --check app.js
+          node --check data.js
+          python - <<'PY'
+          import json, pathlib
+          from urllib.parse import urlsplit
+          raw=pathlib.Path('data.js').read_text()
+          d=json.loads(raw.split('=',1)[1].strip().rstrip(';'))
+          assert isinstance(d['ads'],list) and isinstance(d['models'],list)
+          ids=set()
+          for b in d['ads']:
+              assert b['id'] not in ids, 'Duplicate record ID'
+              ids.add(b['id'])
+              if b.get('availability')=='available':
+                  assert b.get('lastSeen') and urlsplit(b.get('url','')).scheme=='https' and urlsplit(b['url']).netloc, 'Available record requires direct link and observation date'
+          print(f"Snapshot validated: {len(d['ads'])} advertisements, {len(d['models'])} models")
+          PY
       - uses: actions/configure-pages@v5
       - name: Prepare public site
         run: |
